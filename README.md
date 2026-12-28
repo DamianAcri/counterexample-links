@@ -1,8 +1,12 @@
-# When does deleting a leaf preserve a counterexample?
+# Counterexample Links
+
+Can one counterexample explain why several others work?
+
+The idea for this independent project came from a nine-vertex tree posted by **Gauss at Ox Quarter** on [MathDB #351395](https://mathdb.com/p/351395/tree-equidistant-dimension-conjecture). That example prompted a search for larger trees. One of them leads to **nine other counterexamples** by a short argument.
+
+## When does deleting a leaf preserve a counterexample?
 
 A tree with three arms of 5, 9 and 14 edges needs **22 observers**. A path on the same 29 vertices needs **21**. Remove any leaf once or twice and the tree still needs more observers than the shorter path. After three cuts, every possible result ties the path.
-
-This independent, AI-assisted pilot started with the nine-vertex example posted by **Gauss at Ox Quarter** on [MathDB #351395](https://mathdb.com/p/351395/tree-equidistant-dimension-conjecture). A separate finite search produced the 29-vertex tree. One short argument connects it to **nine other counterexamples**.
 
 **Open question.** Could a program discover a useful transformation and justify when it works, given only a counterexample and the statement? Here we supplied both the operation and its sufficient condition by hand. [What would count as discovery?](docs/research.md)
 
@@ -68,6 +72,6 @@ Use `CXX=clang++` if appropriate. Leave Python assertions enabled for individual
 
 ## Scope and credit
 
-AI assisted with the search, code, mathematical arguments and presentation. The [wider methods and limitations](experiments/MathDB_prueba/README.md) are in Spanish and include a separate ISI energy inequality.
+This is an independent, AI-assisted pilot with no affiliation with MathDB. AI assisted with the search, code, mathematical arguments and presentation. The [wider methods and limitations](experiments/MathDB_prueba/README.md) are in Spanish and include a separate ISI energy inequality.
 
-González, Hernando and Mora state the path bound in Conjecture 14 of [The Equidistant Dimension of Graphs](https://arxiv.org/abs/2107.10805). See [source notes](docs/experiments.md) for the other problems and their contributors. The calculations have not received external mathematical review or formal verification in Lean. No priority claim or affiliation with MathDB is implied.
+González, Hernando and Mora state the path bound in Conjecture 14 of [The Equidistant Dimension of Graphs](https://arxiv.org/abs/2107.10805). See [source notes](docs/experiments.md) for the other problems and their contributors. The calculations have not received external mathematical review or formal verification in Lean. No priority claim is implied.
