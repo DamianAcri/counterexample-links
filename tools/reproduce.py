@@ -89,6 +89,7 @@ def main():
         parser.error('Use Linux, macOS or WSL for --full.')
     run(ROOT, PY, 'tools/check_case.py')
     run(ROOT, PY, 'tools/check_case.py', '--proof-only')
+    run(ROOT, PY, 'tools/build_explorer.py', '--check')
     run(ROOT, PY, '-m', 'unittest', 'discover', '-s', 'tests', '-v')
     with tempfile.TemporaryDirectory(prefix='tree-replay-') as name:
         replay(Path(name), args.full)

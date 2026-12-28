@@ -14,6 +14,17 @@ The three directories are overlapping snapshots. Later sweeps include examples a
 2. **Deleting a leaf** changes the order and hence the reference path. The [leaf lemma](leaf-rule.md) can transfer a violation with a short argument. Of 248 violations, 166 follow from larger cases by this rule in the sample. The remaining 82 are maximal within that relation and size window. They may share other explanations.
 3. **Finding a rule** means proposing a useful change and working out its sufficient conditions. The archived scanners already know which operations to try. The value of automatic discovery on unseen conjectures remains unmeasured.
 
+## How much does the search window matter?
+
+For each violation, count it as covered when at least one larger violation in the same window implies it by the one-leaf rule. We count each target once regardless of how many parents lead to it. The [cross-check](../tests/test_evidence.py) reconstructs the links from the midpoint solver and compares them with the [deletion table](../experiments/MathDB_prueba/deletions.csv).
+
+| Orders included | Violations | Distinct covered targets | Without a recorded parent |
+|---|---:|---:|---:|
+| 4–81 | 160 | 11 | 149 |
+| 4–100 | 248 | 166 | 82 |
+
+This large change has a specific explanation. In the shorter scan, the 137 violations at order 81 cannot have a larger parent in the sample. Adding orders 82–84 supplies parents for 98 of them, as well as for 49 cases at order 82 and 8 at order 83. In the enlarged sample there are 278 distinct one-step links. Several parents can point to the same target. The two rows reuse the same data and the upper endpoint was chosen with knowledge of the path values.
+
 ## What the numbers mean
 
 - The path plus one leaf experiment has a branch of length one. Its arithmetic excludes even orders. The wider three-arm experiment includes even-order violations such as 28. Order 63 already shows that a powers-of-three rule fails in the one-extra-leaf family. In the still narrower family with attachment index j = 3, the recorded orders are 9, 27, 81 and 243 up to 245. The last number follows from an arithmetic formula and published tables, beyond the direct sweep. The finite list gives no infinite classification.
@@ -25,12 +36,27 @@ The three directories are overlapping snapshots. Later sweeps include examples a
 ## Sources and input provenance
 
 - [MathDB #351395](https://mathdb.com/p/351395/tree-equidistant-dimension-conjecture) and [the alternate entry link](https://mathdb.com/p/f49acdca4563/tree-equidistant-dimension-conjecture) identify the same problem in the notes. If a link fails, search by title, “Tree Equidistant Dimension Conjecture”. The community example by Gauss at Ox Quarter is the nine-vertex construction. The entry carried a pending-verification label at the time of review.
-- [González, Hernando and Mora](https://arxiv.org/pdf/2107.10805), preprint Theorem 13 and Conjecture 14. [Dybizbański](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i2p15/pdf/) and [OEIS A065825](https://oeis.org/A065825) supply prior arithmetic results underlying the path checks.
+- [González, Hernando and Mora](https://arxiv.org/pdf/2107.10805), preprint Theorem 13 and Conjecture 14. The [journal version](https://doi.org/10.1007/s40840-022-01295-z) labels the question Conjecture 1. [Dybizbański](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i2p15/pdf/) and [OEIS A065825](https://oeis.org/A065825) supply prior arithmetic results underlying the path checks.
 - [Hafeez and Farooq](https://arxiv.org/pdf/1905.03948) and Shivam Patel's contribution to #342665 underlie the ISI comparison. The source of the degree-sequence control is recorded in the [third experiment](../experiments/MathDB_prueba/README.md).
 - [The first experiment](../experiments/MathDB_pilot/README.md) credits the original submissions to #355217, #350452, #327440 and #330096 and lists exactly which parts were checked. Reused symbols such as q are local to each mathematical problem.
 
 ## Checks you can rerun
 
-The standard replay invokes the two seed checks, six tests for the deletion example, the original nine pilot tests, the archived arithmetic and consistency checks, and both HTML builders. It checks 21 archived output files, including snapshots used as inputs. The full replay additionally rebuilds the C++ tables and spectral intervals. Both versions use a temporary copy. Individual historical scripts may write next to their sources.
+The standard replay invokes the two seed checks, 12 repository tests, the original nine pilot tests, the archived arithmetic and consistency checks, and all three HTML builders. It checks the current explorer and 21 archived output files, including snapshots used as inputs. The full replay additionally rebuilds the C++ tables and spectral intervals. Both versions use a temporary copy for the historical scripts. Running those scripts individually may write next to their sources.
 
-The optional `node tools/check_demos.cjs` checks the JavaScript calculations and generated markup with stand-in DOM elements. The optional `python3 experiments/check_ui.py` uses Playwright and a local Chromium browser to exercise the real page controls and viewport widths. Set `CHROMIUM_PATH` if the browser executable is outside the usual locations. Neither tool is required for the mathematical checks.
+The three archives use different labelling conventions. The tests match a spine attachment at j to T(1,j,n−2−j) and compare the tree and path minima on all 225 and all 1,560 overlapping cases. The CSV-free witness check uses direct arm distances. Its cross-check uses breadth-first distances.
+
+### Browser checks
+
+The explorer embeds the two CSV tables at build time. Run `python3 tools/build_explorer.py` to regenerate it, or add `--check` to compare it without writing. To test the three offline pages in Chromium, use a virtual environment and run
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tools/check_explorer.py
+python3 experiments/check_ui.py
+```
+
+The explorer test runs offline, visits every shape at widths of 320, 390 and 1280 pixels, checks both witness choices, follows all 27 ordered sequences and undoes each one. It verifies all 30 distinct transitions, including the 18 that lead to ties. Set `CHROMIUM_PATH` to an installed Chrome or Chromium executable to skip the browser download.
+
+The optional `node tools/check_demos.cjs` checks the historical JavaScript calculations and markup with stand-in DOM elements. Browser tools are unnecessary for the mathematical checks.

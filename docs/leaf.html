@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three cuts · Equidistant dimension</title>
+<style>
+* { box-sizing:border-box }
+html {
+  --ink:#152e37; --muted:#4e6267; --line:#cdd8d8; --sea:#006858; --rust:#a43920;
+  --display:Georgia,serif;
+  color:var(--ink); background:#f5f6f1; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+body { max-width:1150px; margin:auto; padding:24px 4% 40px }
+a { color:#245aa1; text-underline-offset:3px }
+button,select {
+  color:inherit; font:inherit; font-size:14px; cursor:pointer; padding:7px 12px;
+  min-height:40px; background:white; border:1px solid #aac0bf; border-radius:8px;
+}
+button:enabled:hover, select:hover { border-color:var(--sea); box-shadow:0 0 0 1px var(--sea) }
+button:disabled { cursor:default; color:#637479; background:#f1f4f3; border-color:#dbe2e2 }
+button[aria-pressed=true], button[aria-current=true] { color:white; background:var(--ink); border-color:var(--ink) }
+:focus-visible { outline:3px solid #ca8100; outline-offset:3px }
+p { margin:8px 0 }
+header,footer,.line,.controls,.legend { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px }
+header,footer,.line { justify-content:space-between }
+header { border-bottom:1px solid var(--line); padding-bottom:14px }
+footer { border-top:1px solid var(--line); margin-top:32px; padding-top:14px }
+header, .label { font-size:14px; letter-spacing:.3px; font-weight:650 }
+h1,h2,.metric { font-family:var(--display); font-weight:500; line-height:1.1; letter-spacing:-.03em }
+h1 { font-size:clamp(34px,4.6vw,54px); margin:28px 0 10px }
+h2 { font-size:28px; margin:0 }
+.intro { font-size:18px; max-width:840px; margin:0 0 24px }
+.small,.legend,footer { font-size:14px }
+.small,.intro,.legend,footer { color:var(--muted) }
+.panel { background:white; border:1px solid var(--line); border-radius:16px; overflow:hidden }
+.workspace { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr) }
+.figure,aside,.proof { padding:22px }
+.figure { min-width:0 }
+aside { border-left:1px solid var(--line); background:#f9fbfa }
+.metric { font-size:44px; margin:10px 0 0; color:var(--rust) }
+.tie .metric { color:var(--sea) }
+#why { border-top:1px solid var(--line); margin:16px 0 0; padding-top:16px }
+#diagram { width:100%; display:block; margin:8px 0 }
+.legend { justify-content:center; gap:6px 16px }
+.legend span { display:flex; gap:6px; align-items:center }
+.dot { height:13px; width:13px; border-radius:50%; background:var(--ink); border:2px solid var(--ink) }
+.free { background:white; border-color:var(--sea) }
+.equal { background:#ffc765; border-color:#9c5100 }
+#cuts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px }
+#cuts button:enabled { color:white; background:var(--sea); border-color:var(--sea); font-weight:600 }
+#cuts button:enabled:hover { background:#004c41 }
+#cuts button { padding:8px 3px; min-height:44px }
+.controls { gap:8px }
+#path { margin:10px 0 0; font-size:14px }
+.proof { border-top:1px solid var(--line) }
+#placement { max-width:100% }
+#certificate { display:flex; align-items:center; flex-wrap:wrap; gap:5px 16px; margin-top:12px }
+#pair { margin-left:6px }
+#answer { color:var(--sea); font-weight:600 }
+#routes { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 }
+section { margin-top:30px }
+table { border-collapse:collapse; width:100%; margin-top:16px; text-align:left }
+td,th { padding:9px 10px 9px 0; border-top:1px solid var(--line); vertical-align:baseline }
+td:last-child { padding-right:0 }
+td button { margin:3px 4px 3px 0; font-size:13px; padding:6px 9px; min-height:36px }
+td button.next { border-color:var(--sea); color:var(--sea); background:#e9f6f0 }
+th { font-size:14px }
+@media(max-width:850px) {
+  .workspace { grid-template-columns:1fr }
+  aside { border-left:0; border-top:1px solid var(--line) }
+  .metric { font-size:36px }
+  .figure,aside,.proof { padding:16px }
+}
+@media(max-width:520px) {
+  body { padding:15px 12px 30px }
+  .intro,body { font-size:16px }
+  h1 { margin-top:20px }
+  h2 { font-size:24px }
+  header,.label { font-size:13px }
+  .legend { font-size:12px; justify-content:start; gap:6px 10px }
+  .figure,aside,.proof { padding:13px }
+  #diagram { margin:12px 0 }
+  #cuts button { font-size:13px }
+  #toolbar { width:100% }
+  #toolbar button { flex:1 }
+  table,tbody,tr,th,td { display:block }
+  thead { display:none }
+  th,td { border:0; padding:3px 0 }
+  tr { padding:6px 0; border-top:1px solid var(--line) }
+  td:nth-child(2) { font-size:14px }
+}
+</style>
+</head>
+<body>
+<header><span>Graph theory &nbsp; / &nbsp; Independent pilot</span><a href="https://mathdb.com/p/351395/tree-equidistant-dimension-conjecture">MathDB #351395 ↗</a></header>
+<main>
+<h1>How many cuts preserve the counterexample?</h1>
+<p class="intro">This tree needs one more observer than a path of the same size. Remove a leaf from any arm, then compare it with the shorter path. You can cut the same arm again.</p>
+<noscript>Enable JavaScript to explore the trees. The proof is also in leaf-rule.md.</noscript>
+<div class="panel">
+  <div class="workspace">
+    <div class="figure">
+      <div class="line">
+        <h2 id="shape" tabindex="-1"></h2>
+        <div class="controls" id="toolbar">
+          <button id="undo">Undo cut</button><button id="reset">Reset</button>
+        </div>
+      </div>
+      <p id="path"></p>
+      <svg id="diagram" viewBox="0 0 620 208" role="img"></svg>
+      <div class="legend">
+        <span><i class="dot"></i>Observer</span>
+        <span><i class="dot free"></i>Unobserved</span>
+        <span><i class="dot equal"></i>Equal distance</span>
+      </div>
+      <div id="cuts"><button data-arm="A"></button><button data-arm="B"></button><button data-arm="C"></button></div>
+    </div>
+    <aside aria-live="polite">
+      <div class="label" id="stage"></div>
+      <div class="metric" id="score"></div>
+      <p class="small">Minimum observers · tree vs path</p>
+      <strong id="verdict"></strong>
+      <p id="why"></p>
+    </aside>
+  </div>
+  <div class="proof">
+    <div class="line">
+      <h2>Check the seven vertices</h2>
+      <select id="placement" aria-label="Choose unobserved set">
+        <option value="u">U from the CSV</option>
+        <option value="shared">Reusable pattern</option>
+      </select>
+    </div>
+    <p>Every pair in the unobserved set U needs an observer equally far from both vertices. Choose a pair to highlight its observer in gold.</p>
+    <div id="certificate">
+      <strong id="set"></strong>
+      <label>Pair<select id="pair"></select></label>
+      <span id="answer" aria-live="polite"></span>
+    </div>
+    <p class="small" id="check"></p>
+    <p class="small" id="pattern"></p>
+  </div>
+</div>
+<section>
+  <h2>Different orders, same tree</h2>
+  <p id="orders"></p>
+  <div id="routes"></div>
+  <p class="small">Try A then B, or B then A. Both end at T(4, 8, 14). Undo follows the order you chose.</p>
+</section>
+<section>
+  <h2>All 20 shapes</h2>
+  <p>Choose any triple to see one route to it. The next possible cuts are outlined in green. Each triple lists arm lengths in edges.</p>
+  <table>
+    <thead><tr><th>Cuts</th><th>Tree vs path</th><th>Arm lengths</th></tr></thead>
+    <tbody id="levels"></tbody>
+  </table>
+</section>
+</main>
+<footer><span>Independent, AI-assisted calculation. Leaf deletion was supplied by hand.</span><span>Offline demo · See docs/leaf-rule.md for the proof.</span></footer>
+<script>
+"use strict";
+const nodes = {"5,9,14":{"removed":0,"sequences":1,"n":29,"q_tree":7,"q_path":8,"eqdim_tree":22,"eqdim_path":21,"violates":1,"shape":[5,9,14],"u":[0,2,7,13,16,22,24],"shared":[0,2,7,13,16,22,24],"core":[2,8,10],"cuts":{"A":"4,9,14","B":"5,8,14","C":"5,9,13"}},"4,9,14":{"removed":1,"sequences":1,"n":28,"q_tree":7,"q_path":8,"eqdim_tree":21,"eqdim_path":20,"violates":1,"shape":[4,9,14],"u":[0,2,6,12,15,21,23],"shared":[0,2,6,12,15,21,23],"core":[2,8,10],"cuts":{"A":"3,9,14","B":"4,8,14","C":"4,9,13"}},"5,8,14":{"removed":1,"sequences":1,"n":28,"q_tree":7,"q_path":8,"eqdim_tree":21,"eqdim_path":20,"violates":1,"shape":[5,8,14],"u":[0,2,7,13,15,21,23],"shared":[0,2,7,13,15,21,23],"core":[2,8,10],"cuts":{"A":"4,8,14","B":"5,7,14","C":"5,8,13"}},"5,9,13":{"removed":1,"sequences":1,"n":28,"q_tree":7,"q_path":8,"eqdim_tree":21,"eqdim_path":20,"violates":1,"shape":[5,9,13],"u":[0,2,7,13,16,22,24],"shared":[0,2,7,13,16,22,24],"core":[2,8,10],"cuts":{"A":"4,9,13","B":"5,8,13","C":"5,9,12"}},"3,9,14":{"removed":2,"sequences":1,"n":27,"q_tree":7,"q_path":8,"eqdim_tree":20,"eqdim_path":19,"violates":1,"shape":[3,9,14],"u":[0,2,5,11,14,20,22],"shared":[0,2,5,11,14,20,22],"core":[2,8,10],"cuts":{"A":"2,9,14","B":"3,8,14","C":"3,9,13"}},"4,8,14":{"removed":2,"sequences":2,"n":27,"q_tree":7,"q_path":8,"eqdim_tree":20,"eqdim_path":19,"violates":1,"shape":[4,8,14],"u":[0,2,6,12,14,20,22],"shared":[0,2,6,12,14,20,22],"core":[2,8,10],"cuts":{"A":"3,8,14","B":"4,7,14","C":"4,8,13"}},"4,9,13":{"removed":2,"sequences":2,"n":27,"q_tree":7,"q_path":8,"eqdim_tree":20,"eqdim_path":19,"violates":1,"shape":[4,9,13],"u":[0,2,6,12,15,21,23],"shared":[0,2,6,12,15,21,23],"core":[2,8,10],"cuts":{"A":"3,9,13","B":"4,8,13","C":"4,9,12"}},"5,7,14":{"removed":2,"sequences":1,"n":27,"q_tree":7,"q_path":8,"eqdim_tree":20,"eqdim_path":19,"violates":1,"shape":[5,7,14],"u":[0,2,9,11,14,24,26],"shared":[0,4,9,11,16,18,22],"core":[4,6,10],"cuts":{"A":"4,7,14","B":"5,6,14","C":"5,7,13"}},"5,8,13":{"removed":2,"sequences":2,"n":27,"q_tree":7,"q_path":8,"eqdim_tree":20,"eqdim_path":19,"violates":1,"shape":[5,8,13],"u":[0,2,7,13,15,21,23],"shared":[0,2,7,13,15,21,23],"core":[2,8,10],"cuts":{"A":"4,8,13","B":"5,7,13","C":"5,8,12"}},"5,9,12":{"removed":2,"sequences":1,"n":27,"q_tree":7,"q_path":8,"eqdim_tree":20,"eqdim_path":19,"violates":1,"shape":[5,9,12],"u":[0,2,7,13,16,22,24],"shared":[0,2,7,13,16,22,24],"core":[2,8,10],"cuts":{"A":"4,9,12","B":"5,8,12","C":"5,9,11"}},"2,9,14":{"removed":3,"sequences":1,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[2,9,14],"u":[0,2,4,10,13,19,21],"shared":[0,2,4,10,13,19,21],"core":[2,8,10],"cuts":{}},"3,8,14":{"removed":3,"sequences":3,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[3,8,14],"u":[0,2,5,11,13,19,21],"shared":[0,2,5,11,13,19,21],"core":[2,8,10],"cuts":{}},"3,9,13":{"removed":3,"sequences":3,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[3,9,13],"u":[0,2,5,11,14,20,22],"shared":[0,2,5,11,14,20,22],"core":[2,8,10],"cuts":{}},"4,7,14":{"removed":3,"sequences":3,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[4,7,14],"u":[0,2,8,10,13,23,25],"shared":[0,4,8,10,15,17,21],"core":[4,6,10],"cuts":{}},"4,8,13":{"removed":3,"sequences":6,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[4,8,13],"u":[0,2,6,12,14,20,22],"shared":[0,2,6,12,14,20,22],"core":[2,8,10],"cuts":{}},"4,9,12":{"removed":3,"sequences":3,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[4,9,12],"u":[0,2,6,12,15,21,23],"shared":[0,2,6,12,15,21,23],"core":[2,8,10],"cuts":{}},"5,6,14":{"removed":3,"sequences":1,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[5,6,14],"u":[0,2,9,11,13,23,25],"shared":[0,4,9,11,15,17,21],"core":[4,6,10],"cuts":{}},"5,7,13":{"removed":3,"sequences":3,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[5,7,13],"u":[0,4,9,11,16,18,22],"shared":[0,4,9,11,16,18,22],"core":[4,6,10],"cuts":{}},"5,8,12":{"removed":3,"sequences":3,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[5,8,12],"u":[0,2,7,13,15,21,23],"shared":[0,2,7,13,15,21,23],"core":[2,8,10],"cuts":{}},"5,9,11":{"removed":3,"sequences":1,"n":26,"q_tree":7,"q_path":7,"eqdim_tree":19,"eqdim_path":19,"violates":0,"shape":[5,9,11],"u":[0,2,7,13,16,22,24],"shared":[0,2,7,13,16,22,24],"core":[2,8,10],"cuts":{}}};
+const $ = id => document.getElementById(id);
+const arms = "ABC";
+const seed = "5,9,14";
+const routes = {};
+let route = "";
+
+function traverse(key, order) {
+  (routes[key] ??= []).push(order);
+  for (const [arm, child] of Object.entries(nodes[key].cuts)) traverse(child, order + arm);
+}
+traverse(seed, "");
+
+function routeButton(label, order) {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.onclick = () => {
+    show(order);
+    $("shape").focus({preventScroll:true});
+    document.querySelector(".panel").scrollIntoView({block:"start"});
+  };
+  return b;
+}
+
+for (let depth = 0; depth <= 3; depth++) {
+  const row = $("levels").insertRow();
+  const header = document.createElement("th");
+  header.scope = "row";
+  header.textContent = depth + (depth === 1 ? " cut" : " cuts");
+  row.append(header);
+  const score = row.insertCell(), shapes = row.insertCell();
+  for (const [key, node] of Object.entries(nodes)) {
+    if (node.removed !== depth) continue;
+    score.textContent = comparison(node);
+    const b = routeButton(node.shape.join(", "), routes[key][0]);
+    b.dataset.key = key;
+    shapes.append(b);
+  }
+}
+
+function comparison(node) {
+  return node.eqdim_tree + (node.violates ? " > " : " = ") + node.eqdim_path;
+}
+
+function show(order) {
+  route = order;
+  let key = seed;
+  const history = [];
+  for (const arm of order) {
+    key = nodes[key].cuts[arm];
+    history.push("T(" + key + ")");
+  }
+  const node = nodes[key];
+  $("shape").textContent = "T(" + node.shape.join(", ") + ")";
+  $("stage").textContent = order.length + " of 3 cuts · " + node.n + " vertices";
+  $("score").textContent = comparison(node);
+  $("score").parentNode.classList.toggle("tie", !node.violates);
+  $("verdict").textContent = !node.violates ? "Tie with the path" :
+    order ? "Inherited counterexample" : "Starting counterexample";
+  $("why").textContent = !order ?
+    "At most seven vertices can go unobserved in this tree. The path allows eight. These maxima, called q, come from exhaustive checks." :
+    node.violates ?
+    "Restoring the leaf as an observer preserves every old distance. So this tree still allows at most seven unobserved vertices. The shorter path still allows eight." :
+    "The path now allows only seven unobserved vertices. The tree allows at most seven by the same argument. The set U below achieves seven, proving the tie.";
+  $("path").textContent = order ? "Cuts " + [...order].join(" → ") : "Choose the leaf at the end of A, B or C.";
+  $("undo").disabled = $("reset").disabled = !order;
+  for (const b of $("cuts").children) {
+    const arm = b.dataset.arm, i = arms.indexOf(arm);
+    b.textContent = node.cuts[arm] ? "Cut " + arm + " · " + node.shape[i] + " → " + (node.shape[i]-1) :
+      arm + " · " + node.shape[i] + " edges";
+    b.disabled = !node.cuts[arm];
+    b.onclick = () => show(order + arm);
+  }
+  for (const b of document.querySelectorAll("[data-key]")) {
+    b.setAttribute("aria-current", b.dataset.key === key);
+    b.classList.toggle("next", Object.values(node.cuts).includes(b.dataset.key));
+  }
+  $("orders").textContent = !order ? "Select a route to compare two cuts." :
+    "T(" + seed + ") → " + history.join(" → ") + " · " + node.sequences +
+    (node.sequences === 1 ? " route" : " routes to this shape");
+  const choices = !order ? ["AB", "BA"] : routes[key];
+  $("routes").replaceChildren(...choices.map(choice => {
+    const b = routeButton([...choice].join(" → "), choice);
+    b.setAttribute("aria-pressed", choice === order);
+    return b;
+  }));
+  inspect(node);
+}
+
+function inspect(node) {
+  const u = node[$("placement").value];
+  const vertices = [{arm:-1, depth:0, x:26, y:104}];
+  node.shape.forEach((length, arm) => {
+    for (let d=1; d<=length; d++) {
+      vertices.push({arm, depth:d, x:84+(d-1)*38, y:34+arm*70});
+    }
+  });
+  const distance = (x,y) => x.arm === y.arm ? Math.abs(x.depth-y.depth) : x.depth+y.depth;
+  const pairs = [];
+  for (const x of u) for (const y of u) {
+    if (y <= x) continue;
+    const z = vertices.findIndex((v,i) => !u.includes(i) &&
+      distance(v,vertices[x]) === distance(v,vertices[y]));
+    if (z < 0) throw new Error("Uncovered pair " + x + ", " + y);
+    pairs.push({x,y,z,d:distance(vertices[x],vertices[z])});
+  }
+  $("set").textContent = "U = {" + u.join(", ") + "}";
+  $("pair").replaceChildren(...pairs.map(({x,y},i) => new Option(x + " and " + y,i)));
+  $("check").textContent = pairs.length + " of 21 pairs checked here. Labels start at 0 in the centre and restart after every cut.";
+  const positions = u.map(i => i ? arms[vertices[i].arm] + vertices[i].depth : "centre");
+  $("pattern").textContent = $("placement").value === "u" ?
+    "Switch to the reusable pattern to see how two fixed sets cover every tie." :
+    "On T(" + node.core.join(", ") + "), use " + positions.join(", ") + ". " +
+    "A number after a letter gives the distance from the centre. Observe every extra vertex. " +
+    "Use T(2, 8, 10) for B ≥ 8 and T(4, 6, 10) for B ≤ 7.";
+  $("pair").onchange = () => {
+    const {x,y,z,d} = pairs[+$("pair").value];
+    $("answer").textContent = "Observer " + z + " is " + d + (d===1 ? " edge" : " edges") + " from both.";
+    draw(node, vertices, u, x, y, z);
+  };
+  $("pair").onchange();
+}
+
+function draw(node, vertices, u, x, y, z) {
+  const svg = $("diagram");
+  svg.setAttribute("aria-label", "Tree of arm lengths " + node.shape.join(", ") +
+    ". Highlighted pair " + x + " and " + y + ", observer " + z + ".");
+  svg.replaceChildren();
+  function add(tag, attrs, label) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+    if (label !== undefined) el.textContent = label;
+    svg.append(el);
+  }
+  const ink = "#152e37", sea = "#006858";
+  node.shape.forEach((length,i) => {
+    const row = 34+i*70, end = 84+(length-1)*38;
+    add("path",{d:"M26 104 L84 "+row+" H"+end, stroke:"#91aaa9","stroke-width":3, fill:"none"});
+    add("text",{x:end+24,y:row+6,fill:sea,"font-size":18,"font-weight":700},arms[i]);
+  });
+  vertices.forEach(({x:cx,y:cy},i) => {
+    const free = u.includes(i), selected = i === x || i === y;
+    if (selected) add("circle",{cx,cy,r:17,fill:"none",stroke:sea,"stroke-width":1.5});
+    add("circle",{cx,cy,r:13,fill:i===z ? "#ffc765" : free ? "white" : ink,
+      stroke:i===z ? "#9c5100" : free ? sea : ink,"stroke-width":2,"data-vertex":i});
+    add("text",{x:cx,y:cy+5,"text-anchor":"middle",fill:free || i===z ? ink : "white",
+      "font-size":15,"font-weight":600},i);
+  });
+}
+$("undo").onclick = () => show(route.slice(0,-1));
+$("reset").onclick = () => show("");
+$("placement").onchange = () => show(route);
+show("");
+</script>
+</body>
+</html>

@@ -24,6 +24,27 @@ After the third deletion, seven is exactly the path value. The inequality q(H) �
 
 The number three is specific to this starting tree. For example, the recorded family rooted at T(4,34,45) still violates the bound after three leaf deletions.
 
+## Two fixed sets suffice for all ten ties
+
+There is a shorter way to check the lower bounds. Keep vertex identities fixed across deletions. Write O for the centre and B8 for the vertex eight edges along arm B, with A, B and C initially of lengths 5, 9 and 14.
+
+| Condition after three cuts | Subtree still present | Seven vertices to leave unobserved |
+|---|---|---|
+| B has at least 8 edges | T(2,8,10) | O, A2, B2, B8, C2, C8, C10 |
+| B has at most 7 edges | T(4,6,10) | O, A4, B4, B6, C4, C6, C10 |
+
+Arm A always retains at least two edges and C at least eleven. If B has lost at least two edges, A can have lost at most one. These observations guarantee the indicated subtree in each case.
+
+On each of the two small subtrees, every one of the 21 pairs in the displayed set has an equidistant observer outside it. For example, O is unobserved in the first set, yet C1 witnesses A2 and B2 at distance three. The [standalone checker](../tools/two_patterns.py) tests all pairs using distances along arms. Observe every additional vertex when extending a subtree to the actual tree. The one-step argument preserves feasibility. This also supplies a size-seven set on each earlier tree since each can be cut down to a third-layer tree.
+
+**Why two?** A single fixed set would have to survive AAA, BBB and CCC. The intersection has 20 vertices, namely O and the first 2, 6 and 11 vertices of the three arms. Such a set would have to be feasible in the original 29-vertex tree by restoring the removed leaves. None of the 77,520 seven-subsets of the intersection is feasible **in the original tree**, even allowing observers anywhere outside the set. A [second check](../tests/test_evidence.py) starts with the 147 feasible sets in the original tree. At most seven of the ten shapes retain all seven chosen vertices for any one set. Each displayed set works on seven shapes, with four in common.
+
+This minimality concerns reusing exactly the same seven positions with no relabelling or substitution. Other kinds of certificates may be shorter. The two sets were selected after inspecting this example with AI assistance.
+
+### Checking without any archived data
+
+Run `python3 tools/two_patterns.py`. It also excludes eight unobserved vertices on T(5,9,14), nine on P₂₉, and eight on P₂₆ by enumeration in each colour as explained below. Numbering the path from zero, the positions 0, 2, 6, 8, 18, 20, 24, 26 work on P₂₇. Dropping 26 gives a feasible set on P₂₆. By extending P₂₇ through P₂₉ we have matching upper and lower bounds on all four paths. No descendant requires an optimality search.
+
 ## What counts as a deletion?
 
 Remove one **current** terminal vertex at each step. An arm may be shortened twice or three times, since a new endpoint becomes a leaf. The shortest arm starts at five, so none disappears in this example. The three arm lengths stay distinct over these three steps.
