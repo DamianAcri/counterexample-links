@@ -1,0 +1,25 @@
+# Local research notes and instructions
+/handoff/
+/AGENTS.md
+
+# Local environments and build products
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
+*.exe
+*.o
+*.out
+*.zip
+/build/
+/scratch/
+**/direct
+**/extend
+**/spiders
+**/midpoint
+/experiments/page.jpg

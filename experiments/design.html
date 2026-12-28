@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One leaf changes the answer · A graph theory pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172e37;background:#f7f6f1;font:17px/1.53 system-ui,-apple-system,Arial,sans-serif}
+main{width:min(920px,94%);margin:auto;padding:28px 8px 55px}
+header,.line{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #90a09f;padding:0 0 16px}
+.label,header{font:700 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.6px}
+header span:first-child,.label{color:#006c61}
+a{color:#035d68;text-underline-offset:3px}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.04em;margin:15px 0}
+h1{font-size:clamp(42px,6.8vw,72px);max-width:780px}h2{font-size:clamp(31px,4.2vw,45px)}p{max-width:720px;margin:.7em 0}
+.lead{font-size:clamp(18px,2.4vw,22px);max-width:780px;color:#36505b}
+section{margin-top:42px}
+.panel{padding:clamp(16px,3vw,30px);margin:18px 0;background:white;border:1px solid #cdd7d2;border-radius:16px}
+#lab{border-top:4px solid #08786d}
+button,select{color:inherit;cursor:pointer;font:inherit;border:1px solid #c9d4d1;border-radius:7px;background:white;padding:8px 14px}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #bd6e00;outline-offset:2px}
+button:hover{background:#e5f2ef}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 4px} #tabs button{flex:1;font-size:16px;font-weight:550;white-space:nowrap}
+#tabs button[aria-pressed=true]{background:#153942;color:white;border-color:#153942}
+#tabs small{display:block;font-weight:400}
+svg{display:block;width:100%;margin:auto;max-width:660px}
+.small,small,footer,details{font-size:14px;line-height:1.55}small{opacity:.9}.small,footer{color:#455c64}
+hr{border:0;border-top:1px solid #d3dddb;margin:20px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;align-items:center}
+.dot{display:inline-block;width:11px;height:11px;vertical-align:0;border-radius:50%;margin-right:5px;border:1px solid #173942}
+.green{background:#05776f}.red{background:#fcdbc9;border-color:#b34622}
+#verdict{font:400 27px/1.2 Georgia,serif;margin:12px 0 6px}
+#status{background:#eef3f1;border-radius:8px;padding:13px;font-size:15px;min-height:54px}
+#actions{display:flex;gap:7px;flex-wrap:wrap}#actions button{font-size:14px}
+summary{cursor:pointer;font-weight:650}details{margin-top:16px}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}
+.row{display:grid;grid-template-columns:1.2fr repeat(15,1fr);gap:3px;margin:3px 0}
+.row b,.row button,.row span{font:12px/1.3 ui-monospace,monospace;text-align:center;padding:0;min-width:0}
+.row button{padding:1px 0;border-radius:4px;border:0;height:18px;font-weight:bold}
+.row b{color:#38505b}.d0{background:#c2e6df;color:#114e4a}.d1{background:#e4e9e9;color:#3f5c64}.d2{background:#b44420;color:white}
+.row button:hover,.row button[aria-pressed=true]{box-shadow:0 0 0 2px #122e39;background:#fff2b6;color:#122e39}
+#selected{position:sticky;top:10px}#readout{border-left:3px solid #b44420;padding-left:13px;margin:12px 0 20px}
+#readout strong{font:400 24px/1.3 Georgia,serif;display:block}
+#chooser{max-width:100%;font-size:15px}table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+th,td{text-align:left;vertical-align:top;padding:10px 7px;border-bottom:1px solid #ced8d6}footer{margin-top:48px;border-top:1px solid #90a09f;padding-top:20px}
+@media(max-width:700px){body{font-size:16px}main{padding-top:16px}header{font-size:10px;gap:5px}section{margin-top:30px}.split{display:flex;flex-direction:column-reverse;gap:12px}.split>*{width:100%}#selected{position:static}.row button{height:20px}#tabs button{padding:8px 6px;font-size:14px}.row{gap:2px}.row b,.row span{font-size:10px}th,td{font-size:13px;padding:8px 4px}}
+</style>
+<main>
+<header><span>Graph theory &nbsp; / &nbsp; Research pilot</span><span>MathDB · 351395</span></header>
+<section>
+<h1>One leaf changes the answer</h1>
+<p class="lead">Two trees have nine vertices, the same degrees and the same diameter. One breaks a proposed bound. The other meets it exactly.</p>
+<p>The question in <a href="https://mathdb.com/p/f49acdca4563/tree-equidistant-dimension-conjecture">MathDB #351395</a> is whether a path always has the largest equidistant dimension among trees of the same size.</p>
+<p>Imagine picking a set of observers. For every pair of unpicked vertices, at least one observer must be equally far from both. The smallest number of observers that works is the graph’s <em>equidistant dimension</em>.</p>
+</section>
+<section>
+<div class="label">01 &nbsp; Try the example</div>
+<h2>Can five observers do it?</h2>
+<p>A nine-vertex path needs five. Take the tree submitted by <strong>Gauss at Ox Quarter</strong>, then move its extra leaf one step to the left. The minimum drops from six to five. Both trees have diameter seven.</p>
+<div class="panel" id="lab">
+<div class="line"><strong>Choose a graph</strong><span class="small">Arm lengths in edges</span></div>
+<div id="tabs">
+<button data-t="3" aria-pressed="true">4, 3, 1 <small>Submitted tree</small></button>
+<button data-t="2" aria-pressed="false">5, 2, 1 <small>Moved leaf</small></button>
+<button data-t="0" aria-pressed="false">Path <small>Reference</small></button></div>
+<noscript>Open in a browser with JavaScript to change the tree or pick observers. The sweep and results below are also available without scripts.</noscript>
+<div id="verdict" aria-live="polite">6 &gt; 5 · Bound fails</div>
+<div id="why" class="small">None of the 126 five-vertex sets works. Nine six-vertex sets work.</div>
+<svg id="tree" viewBox="0 0 440 150" role="group" aria-label="Toggle observers on vertices 0 through 8"></svg>
+<div class="legend"><span><i class="dot green"></i>Observer</span><span><i class="dot"></i>Unpicked</span><span><i class="dot red"></i>Uncovered pair</span></div>
+<hr><b>Tap a vertex to change the selection.</b>
+<p id="status" role="status">A smallest valid selection is shown first.</p>
+<div id="actions"><button id="show">Show minimum</button><button id="fail">Try a failed set</button><button id="clear">Clear all</button></div>
+<details><summary>How the answer is checked</summary><p>For each graph this page computes all pairwise distances, tries all 512 subsets and counts the valid ones by size. Removing one observer from a minimum set always exposes an uncovered pair.</p><div id="counts"></div></details>
+</div>
+</section>
+<section>
+<div class="label">02 &nbsp; Extend the search</div>
+<h2>What happens on longer paths?</h2>
+<p>Start with a path on <em>n − 1</em> vertices. Attach one new leaf to any internal vertex. Mirror images count once. For 4 through 32 vertices this gives <b>225 trees</b>. Five exceed the bound, one at size 9 and four at size 27.</p>
+<div class="panel split">
+<div><div class="small">Rows give size <em>n</em>. Columns give the shorter path arm.</div>
+<div class="row" style="margin-top:10px"><b>n</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div>
+%%rows%%
+<div class="legend" style="margin-top:12px"><span>− Below (116)</span><span>· Equal (104)</span><span style="color:#a53618">+ Above (5)</span></div></div>
+<div id="selected">
+<label class="small" for="chooser">Jump to a violation or pick a cell</label>
+<select id="chooser"><option value="">Select a tree</option><option value="9,3">9 vertices · 4, 3, 1</option><option value="27,3">27 vertices · 22, 3, 1</option><option value="27,4">27 vertices · 21, 4, 1</option><option value="27,11">27 vertices · 14, 11, 1</option><option value="27,12">27 vertices · 13, 12, 1</option></select>
+<div id="readout" aria-live="polite"><strong>27 vertices · 22, 3, 1</strong>Tree 20, path 19. The bound fails.</div>
+<svg viewBox="0 0 340 90" id="mini" aria-label="Position of the extra leaf"></svg>
+<p class="small">Each tree is compared with the path on the same number of vertices. The four larger violations all need 20 observers, one more than the path.</p>
+<p class="small">The grid shows precomputed results. Two exact searches agreed on every tree and all 29 reference paths. One uses distance formulas and parity. The second uses graph distances and a search over forbidden subsets.</p>
+</div></div>
+<details><summary>Why a violation can only occur at odd sizes in this family</summary>
+<p>Adding the leaf to an optimal observer set of the shorter path gives a valid set for the tree. All old distances stay the same. Therefore eqdim(T) ≤ eqdim(P<sub>n−1</sub>) + 1.</p>
+<p>By <a href="https://arxiv.org/pdf/2107.10805">González, Hernando and Mora, Theorem 13 of the preprint</a>, eqdim(P<sub>n</sub>) = n − r(⌈n/2⌉), where r(k) is the maximum size of a subset of {1,…,k} with no three distinct terms in arithmetic progression. For even n, the ceiling stays the same when passing from n−1 to n, giving eqdim(T) ≤ eqdim(P<sub>n</sub>). For odd n a violation requires r to increase at ⌈n/2⌉. This is a necessary condition only.</p></details>
+</section>
+<section>
+<div class="label">03 &nbsp; A second problem</div><h2>Which changes matter?</h2>
+<p>Take two disjoint edges and reconnect their endpoints. Keep only simple, connected graphs with the original diameter. Every vertex keeps its degree. This same operation works for two different MathDB entries.</p>
+<table><thead><tr><th>Starting graph</th><th>One comparison</th><th>Swaps that flip the answer</th></tr></thead>
+<tbody><tr><td><a href="https://mathdb.com/p/f49acdca4563/tree-equidistant-dimension-conjecture">#351395</a><br>Tree on 9 vertices</td><td>6 ≤ 5 is false<br>5 ≤ 5 is true</td><td>6 of 17</td></tr>
+<tr><td><a href="https://mathdb.com/p/r377de1767be/strict-middle-graph-increase-conjecture-for-outer-connected">#355217</a><br>MJ Kang’s G₈</td><td>4 &lt; 4 is false<br>3 &lt; 4 is true</td><td>14 of 22</td></tr></tbody></table>
+<p class="small">These counts are for labelled edge swaps. Several outcomes can represent the same graph up to relabelling. In the first example, replacing 12 and 34 by 13 and 24 gives the moved-leaf tree up to relabelling. In the second, replace 01 and 23 by 02 and 13, using the labels in <a href="https://mathdb.com/pdf/2611.00041v1">Kang’s draft, §2</a>. The second inequality compares the outer-connected domination number of a graph with that of its middle graph.</p>
+</section>
+<footer><b>Scope and attribution</b><p>This independent, AI-assisted pilot uses public submissions. Gauss at Ox Quarter supplied the nine-vertex tree and reported a census through nine vertices. MJ Kang supplied G₈. The comparison graphs and bounded sweep were computed for this demo. No claim of priority, formal certification or official MathDB endorsement is made.</p><a href="https://arxiv.org/abs/2107.10805">Original tree conjecture</a> &nbsp; · &nbsp; <a href="https://arxiv.org/abs/2206.15439">Original middle-graph paper</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s), vertices=Array.from({length:9},(_,i)=>i);
+let pick=0,mask=0,best=0,t=3,ds,counts,bad,edge;
+const pop=m=>m.toString(2).split('1').length-1;
+function uncovered(m){
+ let pairs=[];
+ for(let a of vertices) for(let b of vertices) if(a<b && !(m & ((1<<a)|(1<<b))) &&
+  !vertices.some(w=>(m & (1<<w)) && ds[w][a]===ds[w][b])) pairs.push([a,b]);
+ return pairs;
+}
+function choose(j){
+ t=j; edge=Array.from({length:7},(_,i)=>[i,i+1]);edge.push([t||7,8]);
+ ds=vertices.map(a=>vertices.map(b=>a===b?0:99));
+ for(let [a,b] of edge) ds[a][b]=ds[b][a]=1;
+ for(let k of vertices)for(let a of vertices)for(let b of vertices)ds[a][b]=Math.min(ds[a][b],ds[a][k]+ds[k][b]);
+ counts=Array(10).fill(0);best=10;
+ for(let i=0;i<512;i++){
+  const c=pop(i),e=uncovered(i).length;
+  if(e===0){counts[c]++;if(c<best){best=c;mask=i}}
+ }
+ bad=mask&(mask-1);
+ $('#verdict').textContent=best+(best>5?' > 5 · Bound fails':' = 5 · Bound holds');
+ $('#why').textContent=counts[5]===0?'None of the 126 five-vertex sets works. Nine six-vertex sets work.':counts[5]===1?'Exactly one set of five works. No smaller set works.':'Two sets of five work. No smaller set works.';
+ $('#counts').textContent='Valid sets by size, from 0 to 9 observers — '+counts.join(', ')+'.';
+ document.querySelectorAll('#tabs button').forEach(e=>e.setAttribute('aria-pressed',+e.dataset.t===t));
+ pick=mask;draw();
+}
+function draw(){
+ const pairs=uncovered(pick),err=pairs[0]||[],x=i=>t?24+56*(i===8?t:i):20+i*50,y=i=>t?(i===8?29:110):75;
+ let out=edge.map(([a,b])=>'<line x1="'+x(a)+'" y1="'+y(a)+'" x2="'+x(b)+'" y2="'+y(b)+'" stroke="#719096" stroke-width="3"/>').join('');
+ for(let i of vertices){
+  const on=!!(pick & (1<<i)),miss=err.includes(i);
+  out+='<g transform="translate('+x(i)+' '+y(i)+')" role="button" aria-label="Vertex '+i+'" aria-pressed="'+on+'" tabindex="0" data-i="'+i+'" style="cursor:pointer"><circle r="23" fill="transparent"/><circle r="17" fill="'+(on?'#05776f':miss?'#fcdbc9':'white')+'" stroke="'+(miss?'#b34622':on?'#05776f':'#173942')+'" stroke-width="2"/><text y="6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="'+(on?'#fff':'#173942')+'">'+i+'</text></g>';
+ }
+ $('#tree').innerHTML=out;
+ $('#status').textContent=pop(pick)+' selected. '+(pairs.length?'Vertices '+err[0]+' and '+err[1]+' have no equidistant observer. '+pairs.length+' uncovered '+(pairs.length===1?'pair.':'pairs.'):'All pairs covered. '+(pop(pick)===best?'This is a smallest valid set.':'A smaller set exists.'));
+}
+function toggle(e){
+ const g=e.target.closest('[data-i]');if(!g)return;
+ let i=+g.dataset.i;pick^=1<<i;draw();if(e.type==='keydown')$('#tree [data-i="'+i+'"]').focus()
+}
+$('#tree').onclick=toggle;
+$('#tree').onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();toggle(e)}};
+$('#clear').onclick=()=>{pick=0;draw()};$('#show').onclick=()=>{pick=mask;draw()};$('#fail').onclick=()=>{pick=bad;draw()};
+document.querySelectorAll('#tabs button').forEach(e=>e.onclick=()=>choose(+e.dataset.t));
+function cell(el){
+ let n=+el.dataset.n,b=+el.dataset.t,v=+el.dataset.v,p=+el.dataset.p;
+ let old=$('.row [aria-pressed=true]');if(old)old.setAttribute('aria-pressed','false');
+ el.setAttribute('aria-pressed','true');$('#chooser').value=v>p?n+','+b:'';
+ $('#readout').innerHTML='<strong>'+n+' vertices · '+(n-2-b)+', '+b+', 1</strong>Tree '+v+', path '+p+'. The bound '+(v>p?'fails.':'holds.');
+ let x=i=>14+312*i/(n-2);
+ $('#mini').innerHTML='<path d="M14 65H326 M'+x(b)+' 65V16" stroke="#517b7e" stroke-width="2.5"/><circle cx="'+x(b)+'" cy="16" r="6" fill="#b44420"/>'+Array.from({length:n-1},(_,i)=>'<circle cx="'+x(i)+'" cy="65" r="'+(i===b?5:3.8)+'" fill="#05776f"/>').join('');
+}
+document.querySelectorAll('.row button').forEach(el=>el.onclick=()=>cell(el));
+$('#chooser').onchange=e=>{let [n,b]=e.target.value.split(',');if(n)cell($('.row button[data-n="'+n+'"][data-t="'+b+'"]'))};
+choose(3);cell($('.row button[data-n="27"][data-t="3"]'))
+</script></html>

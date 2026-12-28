@@ -1,0 +1,416 @@
+{
+  "350452": {
+    "input_edges": [
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "IR": {
+      "maximum": 3,
+      "sets": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          7
+        ],
+        [
+          0,
+          4,
+          7
+        ],
+        [
+          1,
+          3,
+          8
+        ],
+        [
+          1,
+          6,
+          8
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          3,
+          5,
+          8
+        ],
+        [
+          4,
+          6,
+          7
+        ],
+        [
+          6,
+          7,
+          8
+        ]
+      ],
+      "nonempty_subsets": 511,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "is_path": true,
+      "is_cycle": false
+    },
+    "full_tripartite_is_path": false,
+    "scope": "Path component only. No conclusion for cycles or minimality."
+  },
+  "351395": {
+    "tree431": {
+      "minimum": 6,
+      "example": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        9,
+        16,
+        9,
+        1
+      ],
+      "diameter": 7
+    },
+    "tree521": {
+      "minimum": 5,
+      "example": [
+        0,
+        2,
+        3,
+        4,
+        6
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        10,
+        16,
+        9,
+        1
+      ],
+      "diameter": 7
+    },
+    "path9": {
+      "minimum": 5,
+      "example": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        16,
+        9,
+        1
+      ],
+      "diameter": 8
+    },
+    "derived_path9": {
+      "minimum": 5,
+      "example": [
+        1,
+        4,
+        6,
+        7,
+        8
+      ],
+      "counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        8,
+        16,
+        9,
+        1
+      ],
+      "diameter": 8
+    },
+    "degree_lists": [
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ]
+    ],
+    "scope": "The 431 tree violates the inequality. The matched 521 tree satisfies it."
+  },
+  "355217": {
+    "connected": true,
+    "graph": {
+      "minimum": 4,
+      "example": [
+        0,
+        1,
+        2,
+        6
+      ]
+    },
+    "middle": {
+      "minimum": 4,
+      "example": [
+        8,
+        11,
+        14,
+        17
+      ]
+    },
+    "middle_order": 19,
+    "middle_edges": 48,
+    "scope": "Finite G8 only. No check of the infinite family or smallest order."
+  },
+  "327440": {
+    "L12": {
+      "average": "7/3",
+      "variance": "5/9",
+      "lower_bound": "114/37",
+      "squared_margin": "44/12321",
+      "refutes": true
+    },
+    "scope": "Finite L12 using the Rayleigh lower bound. No claim for all n."
+  },
+  "330096": {
+    "three_cycles": {
+      "n": 12,
+      "arcs": 12,
+      "minimum_semidegree": 1,
+      "strong": false,
+      "bound": 8,
+      "subsets": 4096,
+      "oso": {
+        "minimum": 9,
+        "example": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ]
+      },
+      "iso": {
+        "minimum": 9,
+        "example": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    "five_with_hub": {
+      "n": 21,
+      "arcs": 30,
+      "minimum_semidegree": 1,
+      "strong": true,
+      "bound": 14,
+      "subsets": 2097152,
+      "oso": {
+        "minimum": 15,
+        "example": [
+          0,
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          18,
+          19
+        ]
+      },
+      "iso": {
+        "minimum": 15,
+        "example": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    "scope": "Both bounds tested for two digraphs only. No asymptotic conclusion."
+  }
+}
