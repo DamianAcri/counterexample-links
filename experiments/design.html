@@ -2,46 +2,42 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One leaf changes the answer · A graph theory pilot</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#172e37;background:#f7f6f1;font:17px/1.53 system-ui,-apple-system,Arial,sans-serif}
-main{width:min(920px,94%);margin:auto;padding:28px 8px 55px}
-header,.line{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-header{border-bottom:1px solid #90a09f;padding:0 0 16px}
-.label,header{font:700 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.6px}
-header span:first-child,.label{color:#006c61}
-a{color:#035d68;text-underline-offset:3px}
-h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06;letter-spacing:-.04em;margin:15px 0}
-h1{font-size:clamp(42px,6.8vw,72px);max-width:780px}h2{font-size:clamp(31px,4.2vw,45px)}p{max-width:720px;margin:.7em 0}
-.lead{font-size:clamp(18px,2.4vw,22px);max-width:780px;color:#36505b}
-section{margin-top:42px}
-.panel{padding:clamp(16px,3vw,30px);margin:18px 0;background:white;border:1px solid #cdd7d2;border-radius:16px}
-#lab{border-top:4px solid #08786d}
-button,select{color:inherit;cursor:pointer;font:inherit;border:1px solid #c9d4d1;border-radius:7px;background:white;padding:8px 14px}
-button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #bd6e00;outline-offset:2px}
-button:hover{background:#e5f2ef}
-#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 4px} #tabs button{flex:1;font-size:16px;font-weight:550;white-space:nowrap}
-#tabs button[aria-pressed=true]{background:#153942;color:white;border-color:#153942}
-#tabs small{display:block;font-weight:400}
-svg{display:block;width:100%;margin:auto;max-width:660px}
-.small,small,footer,details{font-size:14px;line-height:1.55}small{opacity:.9}.small,footer{color:#455c64}
-hr{border:0;border-top:1px solid #d3dddb;margin:20px 0}
-.legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:14px;align-items:center}
-.dot{display:inline-block;width:11px;height:11px;vertical-align:0;border-radius:50%;margin-right:5px;border:1px solid #173942}
-.green{background:#05776f}.red{background:#fcdbc9;border-color:#b34622}
-#verdict{font:400 27px/1.2 Georgia,serif;margin:12px 0 6px}
-#status{background:#eef3f1;border-radius:8px;padding:13px;font-size:15px;min-height:54px}
-#actions{display:flex;gap:7px;flex-wrap:wrap}#actions button{font-size:14px}
-summary{cursor:pointer;font-weight:650}details{margin-top:16px}
-.split{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:start}
-.row{display:grid;grid-template-columns:1.2fr repeat(15,1fr);gap:3px;margin:3px 0}
-.row b,.row button,.row span{font:12px/1.3 ui-monospace,monospace;text-align:center;padding:0;min-width:0}
-.row button{padding:1px 0;border-radius:4px;border:0;height:18px;font-weight:bold}
-.row b{color:#38505b}.d0{background:#c2e6df;color:#114e4a}.d1{background:#e4e9e9;color:#3f5c64}.d2{background:#b44420;color:white}
-.row button:hover,.row button[aria-pressed=true]{box-shadow:0 0 0 2px #122e39;background:#fff2b6;color:#122e39}
-#selected{position:sticky;top:10px}#readout{border-left:3px solid #b44420;padding-left:13px;margin:12px 0 20px}
-#readout strong{font:400 24px/1.3 Georgia,serif;display:block}
-#chooser{max-width:100%;font-size:15px}table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
-th,td{text-align:left;vertical-align:top;padding:10px 7px;border-bottom:1px solid #ced8d6}footer{margin-top:48px;border-top:1px solid #90a09f;padding-top:20px}
-@media(max-width:700px){body{font-size:16px}main{padding-top:16px}header{font-size:10px;gap:5px}section{margin-top:30px}.split{display:flex;flex-direction:column-reverse;gap:12px}.split>*{width:100%}#selected{position:static}.row button{height:20px}#tabs button{padding:8px 6px;font-size:14px}.row{gap:2px}.row b,.row span{font-size:10px}th,td{font-size:13px;padding:8px 4px}}
+body { max-width: 58rem; margin: 1.5rem auto 3rem; padding: 0 1rem; line-height: 1.45 }
+h1, h2 { line-height: 1.15; margin: .6em 0 .4em }
+h1 { font-size: clamp(1.65rem, 4vw, 2rem) }
+h2 { font-size: 1.4rem }
+p { margin: .6em 0 }
+header, .line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem }
+header, footer, .small { font-size: .925rem }
+footer { margin-top: 2rem }
+button, select { font: inherit; max-width: 100%; padding: .25em .55em }
+button[aria-pressed=true] { font-weight: bold }
+
+section { margin-top: 2rem }
+section:first-of-type { margin-top: 0 }
+.label, .legend, details { font-size: .925rem }
+#tabs, #actions, .legend { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 }
+#tabs button { flex: 1 }
+#tabs small, #readout strong { display: block }
+#verdict, #readout strong { font-size: 1.25rem }
+svg { display: block; width: 100%; max-width: 40rem; margin: auto }
+.legend { justify-content: center; gap: 1rem }
+.split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: start; margin: 1rem 0 }
+.row { display: grid; grid-template-columns: 1.2fr repeat(15, 1fr); gap: 2px; margin: 2px 0 }
+.row > * { min-width: 0; text-align: center; font-size: .85rem; padding: 0 }
+.row button[aria-pressed=true] { outline: 1px solid currentColor }
+#selected { position: sticky; top: 1rem }
+#readout { margin: 1rem 0 }
+table { width: 100%; text-align: left }
+th, td { padding: .35rem; vertical-align: top }
+@media (max-width: 44rem) {
+  .split { display: flex; flex-direction: column-reverse; gap: 1rem }
+  .split > * { width: 100% }
+  #selected { position: static }
+  #tabs button, table { font-size: .9rem }
+  th, td { padding: .15rem }
+  .row > * { font-size: .8rem }
+}
 </style>
 <main>
 <header><span>Graph theory &nbsp; / &nbsp; Research pilot</span><span>MathDB · 351395</span></header>
@@ -65,7 +61,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 7px;border-bottom:1px soli
 <div id="verdict" aria-live="polite">6 &gt; 5 · Bound fails</div>
 <div id="why" class="small">None of the 126 five-vertex sets works. Nine six-vertex sets work.</div>
 <svg id="tree" viewBox="0 0 440 150" role="group" aria-label="Toggle observers on vertices 0 through 8"></svg>
-<div class="legend"><span><i class="dot green"></i>Observer</span><span><i class="dot"></i>Unpicked</span><span><i class="dot red"></i>Uncovered pair</span></div>
+<div class="legend"><span>● Observer</span><span>○ Unpicked</span><span>□ Uncovered pair</span></div>
 <hr><b>Tap a vertex to change the selection.</b>
 <p id="status" role="status">A smallest valid selection is shown first.</p>
 <div id="actions"><button id="show">Show minimum</button><button id="fail">Try a failed set</button><button id="clear">Clear all</button></div>
@@ -80,7 +76,7 @@ th,td{text-align:left;vertical-align:top;padding:10px 7px;border-bottom:1px soli
 <div><div class="small">Rows give size <em>n</em>. Columns give the shorter path arm.</div>
 <div class="row" style="margin-top:10px"><b>n</b><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div>
 %%rows%%
-<div class="legend" style="margin-top:12px"><span>− Below (116)</span><span>· Equal (104)</span><span style="color:#a53618">+ Above (5)</span></div></div>
+<div class="legend" style="margin-top:12px"><span>− Below (116)</span><span>· Equal (104)</span><span>+ Above (5)</span></div></div>
 <div id="selected">
 <label class="small" for="chooser">Jump to a violation or pick a cell</label>
 <select id="chooser"><option value="">Select a tree</option><option value="9,3">9 vertices · 4, 3, 1</option><option value="27,3">27 vertices · 22, 3, 1</option><option value="27,4">27 vertices · 21, 4, 1</option><option value="27,11">27 vertices · 14, 11, 1</option><option value="27,12">27 vertices · 13, 12, 1</option></select>
@@ -132,10 +128,11 @@ function choose(j){
 }
 function draw(){
  const pairs=uncovered(pick),err=pairs[0]||[],x=i=>t?24+56*(i===8?t:i):20+i*50,y=i=>t?(i===8?29:110):75;
- let out=edge.map(([a,b])=>'<line x1="'+x(a)+'" y1="'+y(a)+'" x2="'+x(b)+'" y2="'+y(b)+'" stroke="#719096" stroke-width="3"/>').join('');
+ let out=edge.map(([a,b])=>'<line x1="'+x(a)+'" y1="'+y(a)+'" x2="'+x(b)+'" y2="'+y(b)+'" stroke="currentColor" stroke-width="2"/>').join('');
  for(let i of vertices){
   const on=!!(pick & (1<<i)),miss=err.includes(i);
-  out+='<g transform="translate('+x(i)+' '+y(i)+')" role="button" aria-label="Vertex '+i+'" aria-pressed="'+on+'" tabindex="0" data-i="'+i+'" style="cursor:pointer"><circle r="23" fill="transparent"/><circle r="17" fill="'+(on?'#05776f':miss?'#fcdbc9':'white')+'" stroke="'+(miss?'#b34622':on?'#05776f':'#173942')+'" stroke-width="2"/><text y="6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="'+(on?'#fff':'#173942')+'">'+i+'</text></g>';
+  const shape=miss ? '<rect x="-16" y="-16" width="32" height="32"/>' : '<circle r="17"/>';
+  out+='<g transform="translate('+x(i)+' '+y(i)+')" role="button" aria-label="Vertex '+i+'" aria-pressed="'+on+'" tabindex="0" data-i="'+i+'" style="cursor:pointer"><circle r="23" fill="transparent"/><g stroke="currentColor" stroke-width="2" fill="'+(on?'currentColor':'Canvas')+'">'+shape+'</g><text y="6" text-anchor="middle" font-size="18" fill="'+(on?'Canvas':'currentColor')+'">'+i+'</text></g>';
  }
  $('#tree').innerHTML=out;
  $('#status').textContent=pop(pick)+' selected. '+(pairs.length?'Vertices '+err[0]+' and '+err[1]+' have no equidistant observer. '+pairs.length+' uncovered '+(pairs.length===1?'pair.':'pairs.'):'All pairs covered. '+(pop(pick)===best?'This is a smallest valid set.':'A smaller set exists.'));
@@ -154,7 +151,7 @@ function cell(el){
  el.setAttribute('aria-pressed','true');$('#chooser').value=v>p?n+','+b:'';
  $('#readout').innerHTML='<strong>'+n+' vertices · '+(n-2-b)+', '+b+', 1</strong>Tree '+v+', path '+p+'. The bound '+(v>p?'fails.':'holds.');
  let x=i=>14+312*i/(n-2);
- $('#mini').innerHTML='<path d="M14 65H326 M'+x(b)+' 65V16" stroke="#517b7e" stroke-width="2.5"/><circle cx="'+x(b)+'" cy="16" r="6" fill="#b44420"/>'+Array.from({length:n-1},(_,i)=>'<circle cx="'+x(i)+'" cy="65" r="'+(i===b?5:3.8)+'" fill="#05776f"/>').join('');
+ $('#mini').innerHTML='<path d="M14 65H326 M'+x(b)+' 65V16" stroke="currentColor" stroke-width="2.5"/><circle cx="'+x(b)+'" cy="16" r="6" fill="Canvas" stroke="currentColor" stroke-width="2"/>'+Array.from({length:n-1},(_,i)=>'<circle cx="'+x(i)+'" cy="65" r="'+(i===b?5:3.8)+'" fill="currentColor"/>').join('');
 }
 document.querySelectorAll('.row button').forEach(el=>el.onclick=()=>cell(el));
 $('#chooser').onchange=e=>{let [n,b]=e.target.value.split(',');if(n)cell($('.row button[data-n="'+n+'"][data-t="'+b+'"]'))};

@@ -5,91 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three cuts · Equidistant dimension</title>
 <style>
-* { box-sizing:border-box }
-html {
-  --ink:#152e37; --muted:#4e6267; --line:#cdd8d8; --sea:#006858; --rust:#a43920;
-  --display:Georgia,serif;
-  color:var(--ink); background:#f5f6f1; font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-variant-numeric:tabular-nums;
+body { max-width: 58rem; margin: 1.5rem auto 3rem; padding: 0 1rem; line-height: 1.45 }
+h1, h2 { line-height: 1.15; margin: .6em 0 .4em }
+h1 { font-size: clamp(1.65rem, 4vw, 2rem) }
+h2 { font-size: 1.4rem }
+p { margin: .6em 0 }
+header, .line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem }
+header, footer, .small { font-size: .925rem }
+footer { margin-top: 2rem }
+button, select { font: inherit; max-width: 100%; padding: .25em .55em }
+button[aria-pressed=true] { font-weight: bold }
+
+.workspace { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-top: 1.5rem }
+.figure { min-width: 0 }
+.line h2 { margin: 0 }
+.metric { font-size: 1.8rem }
+#diagram { display: block; width: 100% }
+.legend, #cuts, #routes, .controls, #certificate { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem }
+.legend, #cuts { justify-content: center; font-size: .95rem; margin-top: .75rem }
+#cuts button { flex: 1; padding-inline: .2em }
+#pair { margin-left: .4rem }
+.proof, section { margin-top: 2rem }
+table { width: 100%; text-align: left }
+td, th { padding: .3rem .6rem .3rem 0; vertical-align: baseline }
+td button { margin: .15rem; font-size: .9rem }
+button[aria-current=true] { font-weight: bold }
+button.next { text-decoration: underline }
+@media (max-width: 48rem) {
+  .workspace { grid-template-columns: 1fr; gap: 1rem }
+  .metric { font-size: 1.5rem }
 }
-body { max-width:1150px; margin:auto; padding:24px 4% 40px }
-a { color:#245aa1; text-underline-offset:3px }
-button,select {
-  color:inherit; font:inherit; font-size:14px; cursor:pointer; padding:7px 12px;
-  min-height:40px; background:white; border:1px solid #aac0bf; border-radius:8px;
-}
-button:enabled:hover, select:hover { border-color:var(--sea); box-shadow:0 0 0 1px var(--sea) }
-button:disabled { cursor:default; color:#637479; background:#f1f4f3; border-color:#dbe2e2 }
-button[aria-pressed=true], button[aria-current=true] { color:white; background:var(--ink); border-color:var(--ink) }
-:focus-visible { outline:3px solid #ca8100; outline-offset:3px }
-p { margin:8px 0 }
-header,footer,.line,.controls,.legend { display:flex; align-items:center; flex-wrap:wrap; gap:8px 16px }
-header,footer,.line { justify-content:space-between }
-header { border-bottom:1px solid var(--line); padding-bottom:14px }
-footer { border-top:1px solid var(--line); margin-top:32px; padding-top:14px }
-header, .label { font-size:14px; letter-spacing:.3px; font-weight:650 }
-h1,h2,.metric { font-family:var(--display); font-weight:500; line-height:1.1; letter-spacing:-.03em }
-h1 { font-size:clamp(34px,4.6vw,54px); margin:28px 0 10px }
-h2 { font-size:28px; margin:0 }
-.intro { font-size:18px; max-width:840px; margin:0 0 24px }
-.small,.legend,footer { font-size:14px }
-.small,.intro,.legend,footer { color:var(--muted) }
-.panel { background:white; border:1px solid var(--line); border-radius:16px; overflow:hidden }
-.workspace { display:grid; grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr) }
-.figure,aside,.proof { padding:22px }
-.figure { min-width:0 }
-aside { border-left:1px solid var(--line); background:#f9fbfa }
-.metric { font-size:44px; margin:10px 0 0; color:var(--rust) }
-.tie .metric { color:var(--sea) }
-#why { border-top:1px solid var(--line); margin:16px 0 0; padding-top:16px }
-#diagram { width:100%; display:block; margin:8px 0 }
-.legend { justify-content:center; gap:6px 16px }
-.legend span { display:flex; gap:6px; align-items:center }
-.dot { height:13px; width:13px; border-radius:50%; background:var(--ink); border:2px solid var(--ink) }
-.free { background:white; border-color:var(--sea) }
-.equal { background:#ffc765; border-color:#9c5100 }
-#cuts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:16px }
-#cuts button:enabled { color:white; background:var(--sea); border-color:var(--sea); font-weight:600 }
-#cuts button:enabled:hover { background:#004c41 }
-#cuts button { padding:8px 3px; min-height:44px }
-.controls { gap:8px }
-#path { margin:10px 0 0; font-size:14px }
-.proof { border-top:1px solid var(--line) }
-#placement { max-width:100% }
-#certificate { display:flex; align-items:center; flex-wrap:wrap; gap:5px 16px; margin-top:12px }
-#pair { margin-left:6px }
-#answer { color:var(--sea); font-weight:600 }
-#routes { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 }
-section { margin-top:30px }
-table { border-collapse:collapse; width:100%; margin-top:16px; text-align:left }
-td,th { padding:9px 10px 9px 0; border-top:1px solid var(--line); vertical-align:baseline }
-td:last-child { padding-right:0 }
-td button { margin:3px 4px 3px 0; font-size:13px; padding:6px 9px; min-height:36px }
-td button.next { border-color:var(--sea); color:var(--sea); background:#e9f6f0 }
-th { font-size:14px }
-@media(max-width:850px) {
-  .workspace { grid-template-columns:1fr }
-  aside { border-left:0; border-top:1px solid var(--line) }
-  .metric { font-size:36px }
-  .figure,aside,.proof { padding:16px }
-}
-@media(max-width:520px) {
-  body { padding:15px 12px 30px }
-  .intro,body { font-size:16px }
-  h1 { margin-top:20px }
-  h2 { font-size:24px }
-  header,.label { font-size:13px }
-  .legend { font-size:12px; justify-content:start; gap:6px 10px }
-  .figure,aside,.proof { padding:13px }
-  #diagram { margin:12px 0 }
-  #cuts button { font-size:13px }
-  #toolbar { width:100% }
-  #toolbar button { flex:1 }
-  table,tbody,tr,th,td { display:block }
-  thead { display:none }
-  th,td { border:0; padding:3px 0 }
-  tr { padding:6px 0; border-top:1px solid var(--line) }
-  td:nth-child(2) { font-size:14px }
+@media (max-width: 32rem) {
+  body { margin-top: 1rem; padding: 0 .75rem }
+  #cuts, .legend { font-size: .85rem }
+  table, tbody, tr, th, td { display: block; padding: 0 }
+  thead { display: none }
+  tr { margin-top: 1rem }
 }
 </style>
 </head>
@@ -111,9 +62,10 @@ th { font-size:14px }
       <p id="path"></p>
       <svg id="diagram" viewBox="0 0 620 208" role="img"></svg>
       <div class="legend">
-        <span><i class="dot"></i>Observer</span>
-        <span><i class="dot free"></i>Unobserved</span>
-        <span><i class="dot equal"></i>Equal distance</span>
+        <span>● Observer</span>
+        <span>○ Unobserved</span>
+        <span>◎ Selected pair</span>
+        <span>■ Equal distance</span>
       </div>
       <div id="cuts"><button data-arm="A"></button><button data-arm="B"></button><button data-arm="C"></button></div>
     </div>
@@ -133,7 +85,7 @@ th { font-size:14px }
         <option value="shared">Reusable pattern</option>
       </select>
     </div>
-    <p>Every pair in the unobserved set U needs an observer equally far from both vertices. Choose a pair to highlight its observer in gold.</p>
+    <p>Every pair in the unobserved set U needs an observer equally far from both vertices. Choose a pair to see its observer marked with a square.</p>
     <div id="certificate">
       <strong id="set"></strong>
       <label>Pair<select id="pair"></select></label>
@@ -151,7 +103,7 @@ th { font-size:14px }
 </section>
 <section>
   <h2>All 20 shapes</h2>
-  <p>Choose any triple to see one route to it. The next possible cuts are outlined in green. Each triple lists arm lengths in edges.</p>
+  <p>Choose any triple to see one route to it. The next possible cuts are underlined. Each triple lists arm lengths in edges.</p>
   <table>
     <thead><tr><th>Cuts</th><th>Tree vs path</th><th>Arm lengths</th></tr></thead>
     <tbody id="levels"></tbody>
@@ -217,7 +169,6 @@ function show(order) {
   $("shape").textContent = "T(" + node.shape.join(", ") + ")";
   $("stage").textContent = order.length + " of 3 cuts · " + node.n + " vertices";
   $("score").textContent = comparison(node);
-  $("score").parentNode.classList.toggle("tie", !node.violates);
   $("verdict").textContent = !node.violates ? "Tie with the path" :
     order ? "Inherited counterexample" : "Starting counterexample";
   $("why").textContent = !order ?
@@ -295,19 +246,18 @@ function draw(node, vertices, u, x, y, z) {
     if (label !== undefined) el.textContent = label;
     svg.append(el);
   }
-  const ink = "#152e37", sea = "#006858";
   node.shape.forEach((length,i) => {
     const row = 34+i*70, end = 84+(length-1)*38;
-    add("path",{d:"M26 104 L84 "+row+" H"+end, stroke:"#91aaa9","stroke-width":3, fill:"none"});
-    add("text",{x:end+24,y:row+6,fill:sea,"font-size":18,"font-weight":700},arms[i]);
+    add("path",{d:"M26 104 L84 "+row+" H"+end, stroke:"currentColor","stroke-width":2, fill:"none"});
+    add("text",{x:end+24,y:row+6,fill:"currentColor","font-size":18},arms[i]);
   });
   vertices.forEach(({x:cx,y:cy},i) => {
     const free = u.includes(i), selected = i === x || i === y;
-    if (selected) add("circle",{cx,cy,r:17,fill:"none",stroke:sea,"stroke-width":1.5});
-    add("circle",{cx,cy,r:13,fill:i===z ? "#ffc765" : free ? "white" : ink,
-      stroke:i===z ? "#9c5100" : free ? sea : ink,"stroke-width":2,"data-vertex":i});
-    add("text",{x:cx,y:cy+5,"text-anchor":"middle",fill:free || i===z ? ink : "white",
-      "font-size":15,"font-weight":600},i);
+    if (selected) add("circle",{cx,cy,r:17,fill:"none",stroke:"currentColor","stroke-width":1.5});
+    const marker = {fill:free ? "Canvas" : "currentColor",stroke:"currentColor","stroke-width":2,"data-vertex":i};
+    if (i===z) add("rect",{x:cx-13,y:cy-13,width:26,height:26,...marker});
+    else add("circle",{cx,cy,r:13,...marker});
+    add("text",{x:cx,y:cy+5,"text-anchor":"middle",fill:free ? "currentColor" : "Canvas","font-size":16},i);
   });
 }
 $("undo").onclick = () => show(route.slice(0,-1));

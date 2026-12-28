@@ -2,9 +2,40 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MathDB · Comparar árboles / Comparing trees</title>
 <style>
-*{box-sizing:border-box}html{--ink:#152e37;--muted:#4e6267;--line:#cdd8d8;--rust:#a43920;--sea:#006858;--blue:#245aa1;color:var(--ink);background:#f5f6f1;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:auto;max-width:1000px;padding:22px 4% 42px}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}button,select{font:inherit;font-size:14px;color:inherit;background:white;cursor:pointer;border:1px solid #b9cbca;border-radius:8px;min-height:40px;padding:7px 12px}button:hover,select:hover{border-color:var(--ink)}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #eaad49;outline-offset:3px}header,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:14px}.kicker{font-size:11px;font-weight:720;letter-spacing:1.55px;text-transform:uppercase}.lang button{padding:4px 11px;min-height:34px}.lang{display:flex;gap:5px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.09;letter-spacing:-.03em}h1{font-size:clamp(34px,5vw,57px);max-width:810px;margin:32px 0 15px}h2{font-size:clamp(27px,4vw,36px);margin:8px 0 14px}p{margin:8px 0 16px}.intro{font-size:18px;max-width:750px;color:var(--muted)}nav,.choices{display:flex;gap:7px;flex-wrap:wrap}nav{margin:23px 0 10px}.panel{padding:21px;border:1px solid var(--line);border-radius:16px;background:white;margin:0 0 20px;box-shadow:0 4px 12px #16343f04}select{max-width:100%;width:255px}.small{color:var(--muted);font-size:14px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}.diagram{border:1px solid var(--line);border-radius:12px;padding:15px;position:relative;overflow:hidden}.no{background:#fff7f2;color:var(--rust);border-color:#f1d8ca}.yes{background:#f0faf5;color:var(--sea);border-color:#c6e1d7}.trip{font-weight:620;font-variant-numeric:tabular-nums;color:var(--ink);font-size:17px}.diagram svg{width:100%;display:block;max-height:133px;margin:5px auto;overflow:visible}.metric{font-size:clamp(22px,3vw,34px);line-height:1.15;font-weight:630;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.tag{font-weight:650;font-size:13px}.notice{font-size:15px;margin:14px 0 0;border-left:3px solid #dda941;padding-left:13px}.explain{margin-bottom:4px}.num{font-family:Georgia,serif;font-size:35px;line-height:1.1;display:block;margin-bottom:6px;color:var(--ink)}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;margin:22px 0;gap:15px}.stat{padding-top:12px;border-top:2px solid #9db8b3}.chapter{margin-top:42px}.chip{padding:6px 9px;border-radius:6px;font-size:13px;min-height:33px;font-variant-numeric:tabular-nums;color:var(--blue)}.group{display:grid;grid-template-columns:58px 1fr;gap:6px;align-items:baseline;margin:10px 0}.group+.group{padding-top:10px;border-top:1px solid #e6ebeb}.group>span{font-size:14px;font-weight:600}.track{height:13px;border-radius:5px;background:#d9e3e3;overflow:hidden;display:flex;margin:7px 0 3px}.track span{background:var(--sea)}.bars{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 15px;font-size:14px;margin:18px 0}.bars b{font-variant-numeric:tabular-nums}.bars .track{grid-column:1/-1;margin:0 0 7px}.caption{font-size:13px;color:var(--muted);margin:6px 0 0}details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}summary{cursor:pointer;color:var(--blue);font-size:15px;font-weight:600}footer{margin-top:30px;border-top:1px solid var(--line);padding-top:14px}.sources{display:flex;flex-wrap:wrap;gap:6px 16px}strong{font-weight:650}html[lang=es] [lang=en],html[lang=en] [lang=es]{display:none}
-@media(max-width:670px){body{padding:14px 14px 26px}.intro{font-size:16px}.panel{padding:13px}header .kicker{font-size:10px;letter-spacing:1px}h1{margin-top:22px}nav{display:grid;grid-template-columns:repeat(3,1fr)}nav button{padding:6px 7px}.pair{grid-template-columns:1fr;gap:9px}.diagram{padding:11px 13px}.diagram svg{max-height:96px;margin:2px auto}.metric{font-size:23px}.trip{font-size:15px}.tag{font-size:12px}.num{font-size:29px}.stat{font-size:13px}.stats{gap:9px}.chapter{margin-top:34px}select{width:100%}.group{grid-template-columns:48px 1fr}.group .choices{gap:5px}.chip{padding:5px 7px}.bars{font-size:13px}.kicker{font-size:10.5px}}
-@media(max-width:370px){header .kicker{max-width:145px}.stats{grid-template-columns:1fr}.stat{display:flex;align-items:center;gap:12px}.num{font-size:22px}.diagram .line{gap:4px}.tag{font-size:11px}}
+body { max-width: 58rem; margin: 1.5rem auto 3rem; padding: 0 1rem; line-height: 1.45 }
+h1, h2 { line-height: 1.15; margin: .6em 0 .4em }
+h1 { font-size: clamp(1.65rem, 4vw, 2rem) }
+h2 { font-size: 1.4rem }
+p { margin: .6em 0 }
+header, .line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem }
+header, footer, .small { font-size: .925rem }
+footer { margin-top: 2rem }
+button, select { font: inherit; max-width: 100%; padding: .25em .55em }
+button[aria-pressed=true] { font-weight: bold }
+
+html[lang=es] [lang=en], html[lang=en] [lang=es] { display: none }
+nav, .choices, .sources { display: flex; flex-wrap: wrap; gap: .4rem }
+nav, .panel, .pair, .stats, .bars { margin: 1rem 0 }
+select { width: 18rem }
+.pair, .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem }
+.diagram svg { display: block; width: 100%; max-height: 8rem; margin: .5rem 0 }
+.metric, .num { font-size: 1.4rem }
+.tag, .caption, .kicker, .chip { font-size: .925rem }
+.chapter { margin-top: 2rem }
+.stats { grid-template-columns: repeat(3, 1fr) }
+.num { display: block }
+.group { display: grid; grid-template-columns: 3.5rem 1fr; align-items: baseline; margin: .5rem 0 }
+.bars { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem }
+.sources { column-gap: 1rem }
+@media (max-width: 42rem) {
+  nav { display: grid; grid-template-columns: repeat(3, 1fr) }
+  .pair { grid-template-columns: 1fr }
+  .diagram svg { max-height: 6rem }
+  .stats { display: block }
+  .num { display: inline-block; min-width: 3rem }
+  select { width: 100% }
+  .bars { font-size: .875rem }
+}
 </style></head>
 <body>
 <header><div class="kicker"><span lang="es">MathDB · Piloto independiente</span><span lang="en">MathDB · Independent pilot</span></div><div class="lang"><button onclick="setLang('es')" id="es">ES</button><button onclick="setLang('en')" id="en">EN</button></div></header>
@@ -20,8 +51,8 @@
 <div id="pair" class="pair" aria-live="polite"></div>
 <p class="explain" id="what"></p><p class="notice" id="extra"></p>
 <details><summary><span lang="es">Cómo leer los dibujos y las cifras</span><span lang="en">How to read the diagrams and values</span></summary>
-<p class="small" lang="es">T(a, b, c) tiene un centro y tres ramas con a, b y c aristas. Los puntos representan vértices. La rama vertical se dibuja a otra escala. El color marca los segmentos que se acortan o alargan. Cada comparación conserva la secuencia de grados. Salvo en el caso de siete vértices, también conserva el diámetro b + c.</p>
-<p class="small" lang="en">T(a, b, c) has a central vertex and three arms of a, b and c edges. Dots are vertices. The vertical arm has a separate scale. Color marks shortened or extended segments. Each comparison preserves the degree sequence. All but the seven-vertex example preserve the diameter b + c.</p>
+<p class="small" lang="es">T(a, b, c) tiene un centro y tres ramas con a, b y c aristas. Los puntos representan vértices. La rama vertical se dibuja a otra escala. El trazo grueso marca las aristas adicionales de cada rama respecto al otro árbol. Cada comparación conserva la secuencia de grados. Salvo en el caso de siete vértices, también conserva el diámetro b + c.</p>
+<p class="small" lang="en">T(a, b, c) has a central vertex and three arms of a, b and c edges. Dots are vertices. The vertical arm has a separate scale. Thicker lines mark the extra edges on each arm compared with the other tree. Each comparison preserves the degree sequence. All but the seven-vertex example preserve the diameter b + c.</p>
 <p id="detail" class="small"></p></details>
 </section>
 <section class="chapter">
@@ -53,8 +84,8 @@
 <div class="panel">
 <strong lang="es">Casos resueltos sin buscar otra colocación</strong><strong lang="en">Cases decided without searching for another placement</strong>
 <div class="bars">
-<span lang="es">Usando solo el camino más largo</span><span lang="en">Using only the longest path</span><b>6 985 / 12 871</b><div class="track"><span style="width:54.269%"></span></div>
-<span lang="es">Usando también árboles anteriores</span><span lang="en">Also using smaller trees</span><b>12 771 / 12 871</b><div class="track"><span style="width:99.223%"></span></div>
+<span lang="es">Usando solo el camino más largo</span><span lang="en">Using only the longest path</span><b>6 985 / 12 871</b>
+<span lang="es">Usando también árboles anteriores</span><span lang="en">Also using smaller trees</span><b>12 771 / 12 871</b>
 </div>
 <p class="small" lang="es">De las 100 búsquedas que quedaban, 88 dieron un contraejemplo y 12 confirmaron la cota en ese árbol. Una segunda implementación volvió a decidir todos los casos sin reutilizar resultados y coincidió en todos. La comparación cuenta búsquedas y excluye el coste de los cálculos iniciales y de comprobar las colocaciones. Este intervalo favorece especialmente la reutilización.</p>
 <p class="small" lang="en">The remaining 100 searches gave 88 counterexamples and 12 trees satisfying the bound. A second implementation checked every case without reusing results and agreed throughout. These counts exclude the cost of obtaining the initial results and checking the placements. This range particularly favors reuse.</p>
@@ -99,19 +130,19 @@ function graph(v,w){
  let n=v[j],m=w[j],r=j===0?Math.min(5,h/n*.4):Math.min(5,125/(b+c));
  for(let k=1;k<=n;k++){
  let x0=x+(x1-x)*(k-1)/n,y0=y+(y1-y)*(k-1)/n,
- xx=x+(x1-x)*k/n, yy=y+(y1-y)*k/n, col=k>m?'currentColor':'#365361';
- z+='<line x1="'+x0+'" y1="'+y0+'" x2="'+xx+'" y2="'+yy+'" stroke="'+col+'" stroke-width="'+(k>m?3:1.55)+'"/><circle cx="'+xx+'" cy="'+yy+'" r="'+(k===n?Math.max(3,r):r)+'" fill="'+col+'"/>'
- if(k===n&&n>m)z+='<circle cx="'+xx+'" cy="'+yy+'" r="9" stroke="'+col+'" stroke-width="1.5" fill="none"/>'
+ xx=x+(x1-x)*k/n, yy=y+(y1-y)*k/n;
+ z+='<line x1="'+x0+'" y1="'+y0+'" x2="'+xx+'" y2="'+yy+'" stroke="currentColor" stroke-width="'+(k>m?3:1.55)+'"/><circle cx="'+xx+'" cy="'+yy+'" r="'+(k===n?Math.max(3,r):r)+'" fill="currentColor"/>'
+ if(k===n&&n>m)z+='<circle cx="'+xx+'" cy="'+yy+'" r="9" stroke="currentColor" stroke-width="1.5" fill="none"/>'
  }}
  arm(0,x,y+h);arm(1,14,y);arm(2,326,y);
- z+='<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(3.2,radius+2)+'" fill="#152e37" stroke="#fff" stroke-width="1.5"/>';
+ z+='<circle cx="'+x+'" cy="'+y+'" r="'+Math.max(3.2,radius+2)+'" fill="currentColor" stroke="Canvas" stroke-width="1.5"/>';
  return z+'</svg>'
 }
 const dec=x=>(x/6000000).toLocaleString(lang==='es'?'es-ES':'en-GB',{minimumFractionDigits:4,maximumFractionDigits:4});
 function shape(v,w,bad,eq){
  const metric=eq?(v[5]?v[3]+(v[3]>v[4]?' > ':v[3]===v[4]?' = ':' < ')+v[4]:'eqdim ≤ '+v[3]):dec((v[6]+v[7])/2)+(bad?' > ':' < ')+dec((v[8]+v[9])/2);
  const label=bad?t('Supera al camino','Exceeds path'):t('Cumple la cota','Within bound');
- return '<div class="diagram '+(bad?'no':'yes')+'"><div class="line"><span class="trip">T('+triple(v)+')</span><span class="tag">'+label+'</span></div>'+graph(v,w)+'<div class="line"><div class="metric">'+metric+'</div><div class="small">'+t('Diámetro ','Diameter ')+(v[1]+v[2])+'</div></div></div>'
+ return '<div class="diagram"><div class="line"><span class="trip">T('+triple(v)+')</span><span class="tag">'+label+'</span></div>'+graph(v,w)+'<div class="line"><div class="metric">'+metric+'</div><div class="small">'+t('Diámetro ','Diameter ')+(v[1]+v[2])+'</div></div></div>'
 }
 function pick(idx){
  current=idx;$('picker').value=idx;
