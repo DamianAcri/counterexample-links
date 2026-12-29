@@ -1,26 +1,53 @@
 # Counterexample Links
 
-Can one counterexample explain why several others work?
+Can you turn one counterexample into several others by removing a single
+vertex at a time?
 
-The idea for this independent project came from a nine-vertex tree posted by **Gauss at Ox Quarter** on [MathDB #351395](https://mathdb.com/p/351395/tree-equidistant-dimension-conjecture). That example prompted a search for larger trees. One of them leads to **nine other counterexamples** by a short argument.
+[Try the three interactive demos](https://damianacri.github.io/counterexample-links/) · [Read the proof](docs/leaf-rule.md)
+
+I started with a nine-vertex tree that **Gauss at Ox Quarter** posted on
+[MathDB](https://mathdb.com/p/351395/tree-equidistant-dimension-conjecture).
+I used C++ to search for larger examples and Python to check the results.
+One tree with 29 vertices led to **nine other counterexamples**.
+
+## What makes a tree a counterexample?
+
+Pick some vertices to act as observers. For every pair of vertices you
+didn't pick, at least one observer has to be the same distance from both.
+The smallest number of observers that works is the *equidistant dimension*.
+
+[Conjecture 14](https://arxiv.org/abs/2107.10805) says a tree should never
+need more observers than a straight path with the same number of vertices.
+The original tree needs six. A path of nine vertices needs five.
 
 ## When does deleting a leaf preserve a counterexample?
 
-A tree with three arms of 5, 9 and 14 edges needs **22 observers**. A path on the same 29 vertices needs **21**. Remove any leaf once or twice and the tree still needs more observers than the shorter path. After three cuts, every possible result ties the path.
+The 29-vertex tree has three arms of 5, 9 and 14 edges. It needs **22 observers**
+and the path needs **21**. Remove the tip of any arm, then do it again.
+The tree still needs one more observer than the shorter path. After the third
+cut, every possible tree ties the path.
 
-**Open question.** Could a program discover a useful transformation and justify when it works, given only a counterexample and the statement? Here we supplied both the operation and its sufficient condition by hand. [What would count as discovery?](docs/research.md)
+The search code already knows to try removing a leaf. It also knows the
+condition that makes the argument work.
+[Could a program find a rule like this on its own?](docs/research.md)
+That question is still open in this project.
 
-## Try it locally
+## Try it
 
-Open [docs/leaf.html](docs/leaf.html) locally in a browser. On GitHub, use **Download raw file** on that page first. The file works offline. Try cutting A then B, undoing both, and cutting B then A. Both orders lead to the same tree. Cut C to see why it ties. Select any pair to inspect its observer.
+[Open the 29-vertex tree](https://damianacri.github.io/counterexample-links/docs/leaf.html). Cut A then B,
+undo both cuts and try B then A. Both orders lead to the same tree. Cut C to
+see why it ties. Select any pair to find an observer at equal distance from both.
+
+All three demos also work offline. [Download the project](https://github.com/DamianAcri/counterexample-links/archive/refs/heads/main.zip),
+unzip it and open [docs/leaf.html](docs/leaf.html) in a browser.
 
 To check the mathematics from scratch, run `python3 tools/two_patterns.py`. This [small verifier](tools/two_patterns.py) needs no data files. For all checks below, run from the root with Python 3.10 or later. On Windows, `py -3` can replace `python3`.
 
 ## Why the first two cuts work
 
-Every pair of unobserved vertices needs an observer at equal distance from both. Let **q** be the greatest number of vertices we can leave unobserved. The minimum number of observers is **n − q**.
+Let **q** be the greatest number of vertices we can leave unobserved. The minimum number of observers is **n − q**.
 
-Restoring a deleted leaf as an observer preserves the distances between all old vertices. Any feasible unobserved set in the smaller tree therefore works in the larger tree. So **deleting a leaf cannot increase q**. Our tree starts at q = 7 and the path allows 8 until we reach 26 vertices.
+Restoring a deleted leaf as an observer preserves the distances between all old vertices. Any feasible unobserved set in the smaller tree therefore works in the larger tree. So **deleting a leaf cannot increase q**. The original tree allows seven unobserved vertices. A path allows eight at 29, 28 and 27 vertices.
 
 | Cuts | Vertices | Distinct trees | Ordered choices | Tree minimum | Path minimum |
 |---:|---:|---:|---:|---:|---:|
@@ -40,16 +67,16 @@ python3 tools/build_explorer.py --check
 python3 -m unittest discover -s tests -v
 ```
 
-The first command solves all 20 trees by checking feasible sets and excluding larger ones. The second solves the original tree and four paths, then checks one archived witness per descendant. Both compare the results with the two CSV files under `data/`. The third checks the generated HTML. These commands need only the Python standard library.
+The first command finds the minimum for all 20 trees. The second does the full search only for the original tree and four paths. For each smaller tree it checks one saved placement of observers and uses the argument above to show that fewer won't work. Both compare their results with the CSV files in `data/`. The third checks the generated HTML. All four commands use only the Python standard library.
 
 ## Explore the experiments
 
-The wider sweep covers all **27,353 three-arm trees** of orders 4–100. It finds 248 violations of the equidistant-dimension bound. The leaf rule derives 166 of those from larger violations. Ending the same sweep at 81 gives just 11 of 160. [Why the window matters](docs/experiments.md#how-much-does-the-search-window-matter).
+I checked all **27,353 three-arm trees** with 4 to 100 vertices. Of the 248 counterexamples, 166 follow from larger ones by deleting a leaf. Stopping the search at 81 vertices changes the result to just 11 out of 160. [Why the window matters](docs/experiments.md#how-much-does-the-search-window-matter).
 
-The two earlier demos also work offline with JavaScript enabled.
+You can also explore the earlier experiments in your browser.
 
-- [Compare 257 pairs of trees](experiments/MathDB_prueba/MathDB_comparacion.html). Choose **EN**, then **Dim. 29**. The top section moves a vertex while keeping the tree size fixed. Scroll to the leaf-removal section for the nine descendants. The full third layer is in [leaf_cases.csv](data/leaf_cases.csv).
-- [Place observers on the original nine-vertex tree](experiments/MathDB_pilot/MathDB_pairs.html). Try to make five observers cover every unobserved pair, then move the leaf.
+- [Compare 257 pairs of trees](https://damianacri.github.io/counterexample-links/experiments/MathDB_prueba/MathDB_comparacion.html). Choose **EN**, then **Dim. 29**. The top section moves a vertex while keeping the tree size fixed. Scroll to the leaf-removal section for the nine descendants. The full third layer is in [leaf_cases.csv](data/leaf_cases.csv).
+- [Place observers on the original nine-vertex tree](https://damianacri.github.io/counterexample-links/experiments/MathDB_pilot/MathDB_pairs.html). Try to make five observers cover every unobserved pair, then move the leaf.
 
 [Experiment guide](docs/experiments.md) · [One row per tree](data/leaf_cases.csv) · [One row per deletion](data/leaf_steps.csv)
 
