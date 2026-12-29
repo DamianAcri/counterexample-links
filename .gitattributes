@@ -1,8 +1,0 @@
-*.sh text eol=lf
-*.py text eol=lf
-*.cpp text eol=lf
-*.csv -text
-*.json -text
-*.html -text
-*.txt -text
-*.pdf binary

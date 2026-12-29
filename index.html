@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterexample Links · Damian Acri</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--paper:#fbfaf6;--ink:#172e32;--muted:#496165;--accent:#00675e;--line:#c9d2cd;--tip:#b83a21}
+@media(prefers-color-scheme:dark){:root{--paper:#101d20;--ink:#f6f4ea;--muted:#b3c8c8;--accent:#78dccc;--line:#3a5256;--tip:#ff947a}}
+body{margin:0 auto;padding:0 6%;max-width:67rem;font:1rem/1.53 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--tip);outline-offset:4px}
+header,footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:1.35rem 0;font-size:.92rem}
+header{border-bottom:1px solid var(--line)}
+header strong{letter-spacing:.015em}
+.intro{display:grid;grid-template-columns:1.28fr 1fr;align-items:center;gap:2em;padding:3.1em 0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.15rem,4.6vw,3.55rem);line-height:1.03;letter-spacing:-.04em}
+p{margin:1em 0 0;color:var(--muted)}
+figure{margin:0}svg{display:block;width:100%;height:auto;color:var(--ink)}
+figcaption{color:var(--muted);font-size:.87rem;text-align:center;margin-top:.4em}
+nav{border-top:1px solid var(--ink)}
+nav a{display:grid;align-items:baseline;grid-template-columns:2.2rem 1fr auto;gap:.75em;padding:1.22em 0;border-bottom:1px solid var(--line);text-decoration:none}
+nav a:hover h2{text-decoration:underline;text-underline-offset:.16em}
+nav p{margin:.25em 0 0}
+h2{font-size:clamp(1.35rem,3vw,1.72rem);line-height:1.2;letter-spacing:-.02em}
+.num{font:normal .85rem ui-monospace,monospace;color:var(--muted)}
+.arrow{font-size:1.4rem}
+footer{color:var(--muted);font-size:.84rem;margin-bottom:1em}
+@media(max-width:680px){.intro{grid-template-columns:1fr;padding:1.6em 0;gap:1em}figure{max-width:21rem;justify-self:center}nav a{grid-template-columns:1.6rem 1fr auto;gap:.4em}}
+</style>
+</head>
+<body>
+<header><strong>Counterexample Links</strong><a href="https://github.com/DamianAcri/counterexample-links">Code and proof ↗</a></header>
+<main>
+<section class="intro">
+<div>
+<h1>What changes when you move one leaf?</h1>
+<p>Choose some vertices as observers. For every pair you leave out, one observer has to be equally far from both. How few observers can you get away with?</p>
+</div>
+<figure>
+<svg viewBox="0 0 328 165" role="img" aria-label="Two graphs with nine vertices each. Moving the last vertex of a path to a branch can raise the minimum number of observers from five to six.">
+<defs><circle id="node" r="6" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>
+<g id="row"><path d="M20 0H272" stroke="currentColor" stroke-width="2"/>
+<use href="#node" x="20"/><use href="#node" x="56"/><use href="#node" x="92"/><use href="#node" x="128"/><use href="#node" x="164"/><use href="#node" x="200"/><use href="#node" x="236"/><use href="#node" x="272"/></g></defs>
+<path d="M272 24H308 M128 137V88" stroke="var(--tip)" stroke-width="2.5"/>
+<use href="#row" y="24"/><use href="#row" y="137"/>
+<g fill="var(--tip)"><circle cx="308" cy="24" r="7"/><circle cx="128" cy="88" r="7"/></g>
+<g fill="currentColor" font-size="14"><text x="20" y="56">Path · 5 observers</text><text x="168" y="95">Tree · 6 observers</text></g>
+</svg>
+<figcaption>Nine vertices in each graph. Only one edge changes.</figcaption>
+</figure>
+</section>
+<nav aria-label="Interactive experiments">
+<a href="experiments/MathDB_pilot/MathDB_pairs.html"><span class="num">01</span><div><h2>Place the observers</h2><p>Try to cover the nine-vertex tree with five observers. Move the leaf and try again.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+<a href="docs/leaf.html"><span class="num">02</span><div><h2>Cut a leaf from any arm</h2><p>Start with 29 vertices. See why the first two cuts preserve the counterexample and the third one breaks it.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+<a href="experiments/MathDB_prueba/MathDB_comparacion.html"><span class="num">03</span><div><h2>Compare 257 pairs of trees</h2><p>Explore the wider search in English or Spanish. Select Dim. 29 to find the tree from the previous experiment.</p></div><span class="arrow" aria-hidden="true">→</span></a>
+</nav>
+</main>
+<footer><span>Damian Acri · Independent project with AI assistance</span><a href="https://mathdb.com/p/351395/tree-equidistant-dimension-conjecture">Original example by Gauss at Ox Quarter ↗</a></footer>
+</body>
+</html>
